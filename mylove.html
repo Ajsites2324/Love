@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FOR MY WIFE 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(135deg,#ff6a88,#ff99ac,#ff758c,#ff7eb3);
+background-size:400% 400%;
+animation:gradientMove 12s ease infinite;
+color:white;
+overflow-x:hidden;
+}
+
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* ================= FLOATING HEARTS ================= */
+.heart{
+position:absolute;
+font-size:18px;
+animation:float 8s linear infinite;
+opacity:0.8;
+pointer-events:none;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh) scale(1);}
+100%{transform:translateY(-10vh) scale(1.5);}
+}
+
+/* ================= PASSWORD SCREEN ================= */
+#lockScreen{
+position:fixed;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:300;
+background:rgba(255,105,180,0.2);
+backdrop-filter:blur(20px);
+}
+
+.lockCard{
+background:rgba(255,255,255,0.2);
+backdrop-filter:blur(25px);
+padding:45px 30px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 0 40px rgba(255,105,180,0.5);
+width:90%;
+max-width:380px;
+animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(30px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+.lockCard h1{
+margin-bottom:10px;
+font-size:22px;
+}
+
+.hint{
+font-size:14px;
+opacity:0.9;
+margin-bottom:20px;
+}
+
+.lockCard input{
+padding:12px;
+border:none;
+border-radius:25px;
+width:100%;
+text-align:center;
+outline:none;
+}
+
+.lockCard button{
+margin-top:15px;
+padding:10px;
+width:100%;
+border:none;
+border-radius:25px;
+background:#ff1744;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+.lockCard button:hover{
+transform:scale(1.05);
+}
+
+.shake{
+animation:shake 0.4s;
+}
+@keyframes shake{
+0%,100%{transform:translateX(0);}
+25%{transform:translateX(-5px);}
+50%{transform:translateX(5px);}
+75%{transform:translateX(-5px);}
+}
+
+/* ================= CINEMATIC INTRO ================= */
+#introOverlay{
+position:fixed;
+inset:0;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:200;
+opacity:0;
+visibility:hidden;
+}
+
+#introOverlay.active{
+opacity:1;
+visibility:visible;
+animation:introFade 4s ease forwards;
+}
+
+#introOverlay h1{
+font-size:28px;
+letter-spacing:2px;
+animation:zoomIn 3s ease;
+}
+
+@keyframes zoomIn{
+from{opacity:0;transform:scale(0.6);}
+to{opacity:1;transform:scale(1);}
+}
+
+@keyframes introFade{
+0%{opacity:1;}
+80%{opacity:1;}
+100%{opacity:0;visibility:hidden;}
+}
+
+/* ================= HERO ================= */
+section{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:40px 20px;
+}
+
+.card{
+background:rgba(255,255,255,0.2);
+backdrop-filter:blur(20px);
+padding:45px 30px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 0 50px rgba(255,105,180,0.4);
+max-width:450px;
+width:100%;
+}
+
+h1{
+font-size:26px;
+margin-bottom:25px;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:25px;
+margin:8px;
+cursor:pointer;
+transition:0.3s;
+}
+
+#yes{background:#ff1744;color:white;}
+#no{background:#333;color:white;}
+
+button:hover{
+transform:scale(1.1);
+}
+
+#teddy{
+width:130px;
+display:none;
+margin-top:15px;
+}
+
+/* ================= LETTER ================= */
+#letterSection{
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+flex-direction:column;
+text-align:center;
+}
+
+#letterContainer{
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+max-width:700px;
+padding:0 20px;
+}
+
+#letterContainer.active{
+opacity:1;
+transform:translateY(0);
+}
+
+#letter{
+margin-top:20px;
+line-height:1.8;
+font-size:18px;
+}
+
+/* Ring */
+#ring{
+font-size:80px;
+margin-top:40px;
+opacity:0;
+transform:scale(0.5);
+transition:0.8s;
+}
+
+#ring.show{
+opacity:1;
+transform:scale(1);
+animation:ringGlow 1.5s infinite alternate;
+}
+
+@keyframes ringGlow{
+from{text-shadow:0 0 10px white;}
+to{text-shadow:0 0 30px white;}
+}
+
+/* Sparkle */
+.sparkle{
+position:absolute;
+font-size:22px;
+animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+from{transform:scale(0);opacity:1;}
+to{transform:scale(2.5);opacity:0;}
+}
+
+@media(max-width:480px){
+h1{font-size:20px;}
+#letter{font-size:16px;}
+#ring{font-size:65px;}
+}
+
+</style>
+</head>
+<body>
+
+<!-- PASSWORD -->
+<div id="lockScreen">
+<div class="lockCard">
+<h1>🔒 Private Surprise</h1>
+<div class="hint">Hint: Our special date 💭</div>
+<input type="password" id="passwordInput" placeholder="Enter Password">
+<button onclick="checkPassword()">Unlock</button>
+</div>
+</div>
+
+<!-- INTRO -->
+<div id="introOverlay">
+<h1>💖 A Special Moment For MY WIFE💖</h1>
+</div>
+
+<!-- HERO -->
+<section>
+<div class="card">
+<h1 id="question">Will You Be Mine Forever? 💖</h1>
+<button id="yes">Yes 💍</button>
+<button id="no">No?🥺</button>
+<img src="download.jpeg" id="teddy">
+</div>
+</section>
+
+<!-- LETTER -->
+<section id="letterSection">
+<div id="letterContainer">
+<h1>Forever Yours ❤️</h1>
+<div id="letter"></div>
+<div id="ring">💍</div>
+</div>
+</section>
+
+<script>
+
+/* PASSWORD */
+const correctPassword="020426";
+
+function checkPassword(){
+const input=document.getElementById("passwordInput");
+if(input.value===correctPassword){
+document.getElementById("lockScreen").style.display="none";
+document.getElementById("introOverlay").classList.add("active");
+}else{
+input.classList.add("shake");
+setTimeout(()=>input.classList.remove("shake"),400);
+}
+}
+
+/* MASSIVE HEARTS */
+function createHeart(){
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+15)+"px";
+heart.style.animationDuration=(Math.random()*4+4)+"s";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),9000);
+}
+setInterval(createHeart,100);
+
+/* NO FLOW */
+let noCount=0;
+const noBtn=document.getElementById("no");
+const question=document.getElementById("question");
+const teddy=document.getElementById("teddy");
+
+noBtn.onclick=function(){
+teddy.style.display="block";
+const messages=[
+"Are you sure? 🥺",
+"Think again dear ji… 💔",
+"This would break my heart 😢",
+"Last chance ❤️"
+];
+if(noCount < messages.length){
+question.innerHTML=messages[noCount];
+noCount++;
+}else{
+noBtn.style.position="absolute";
+noBtn.style.left=Math.random()*60+"vw";
+noBtn.style.top=Math.random()*50+"vh";
+}
+};
+
+/* YES FLOW */
+document.getElementById("yes").onclick=function(){
+document.getElementById("letterSection").scrollIntoView({behavior:"smooth"});
+setTimeout(()=>{
+document.getElementById("letterContainer").classList.add("active");
+startTyping();
+},800);
+};
+
+const text="Happy Birthday, MY dear wife PALLAVI SHARMA JI ❤️🎂
+My one only sharma which i have which make me smile everyday 
+Protect me from every difficulty 🥹you are the only one whom I want to see every single second of this life 
+
+Aaj ka din bohot special hai… kyunki aaj ke din duniya ko tum mili thi,
+aur mujhe meri favorite person 💖
+
+Sach bolu? Tum sirf beautiful nahi ho… tum literally dangerously adorable ho 😩✨
+Tumhari smile, tumhari eyes, tumhari baatein, aur tumhara thoda sa attitude — sab kuch itna attractive hai ki kabhi kabhi bas tumhe hi dekhte rehne ka mann karta hai 🫶
+
+Pata nahi tumhe realize hota hai ya nahi, but you really have something special in you…
+something that makes my heart feel soft every single time I think about you 💓
+
+Tumhari presence hi enough hai mere mood ko better karne ke liye.
+Aur honestly… tum jitni cute ho na, utna cute toh birthday bhi nahi lag raha aaj 😌💘
+
+On your special day, I just want to say —
+I hope your smile never fades, your heart always stays happy,
+and you keep shining the way only you can 🌙✨
+
+And selfishly… I just wanna say,
+thank you for existing and for being this pretty, this lovely, and this unforgettable 🥹❤️
+
+Happy Birthday once again, my dear Pallavi ji🎉💋
+Aaj extra pretty lagna allowed hai… waise bhi aap hamesha hi heart chura leti ho 😘 ";
+
+let i=0;
+function startTyping(){
+if(i<text.length){
+document.getElementById("letter").innerHTML+=text.charAt(i);
+i++;
+setTimeout(startTyping,35);
+}else{
+document.getElementById("ring").classList.add("show");
+}
+}
+
+</script>
+</body>
+</html>
